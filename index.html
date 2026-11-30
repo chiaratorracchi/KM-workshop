@@ -133,6 +133,12 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px;background:var(--
 .exs{list-style:none;margin:0 0 6px;padding:8px 10px;border-left:5px solid var(--c);background:var(--panel);border-radius:0 8px 8px 0;font-size:13px}
 .exs li{margin-bottom:8px}
 .exp{display:block;font-size:12px;color:var(--slate)}
+
+#hov{position:fixed;z-index:20;display:none;width:250px;background:#fff;color:#121212;border:1px solid #c9d3db;border-radius:10px;padding:10px 12px;box-shadow:0 8px 22px rgba(0,0,0,.18);pointer-events:none;font-size:13px;line-height:1.45}
+#hov svg{display:block;width:100%;height:auto;background:#f4f6f7;border-radius:6px;margin-bottom:8px}
+#hov b{display:block;font-size:13px;margin-bottom:3px}
+#hov p{margin:0;color:#3d4448}
+#hov .tag{font-size:11px;margin-right:4px}
 .map2{grid-template-columns:112px repeat(5,minmax(0,1fr));gap:5px}
 .map2 .hd{font-size:12px;padding:6px 4px}
 .hd{position:relative;cursor:help}
@@ -212,6 +218,7 @@ const placedList = () => Object.entries(st.cells).filter(([key])=>st.phases.incl
 
 function steps(){const cur=stepIdx(st.step);document.getElementById("steps").innerHTML=STEPS.map((s,i)=>`<li class="${i===cur?"on":i<cur?"done":""}">${s}</li>`).join("")}
 function render(){
+  if(typeof hideHov==="function")hideHov();
   steps(); save();
   const s = st.step;
   if(s===0) V.innerHTML = `<h1>How is knowledge managed in sustainable product development?</h1>
@@ -223,8 +230,7 @@ function render(){
   if(s===1) V.innerHTML = `<h2>Your experience</h2>
     <div class="card"><span class="q">In which life-cycle phases do you have professional experience or in-depth knowledge? <span class="small">Select all that apply. Only these rows of the map will be open for you.</span></span>
     <div class="chips" data-g="phases">${PHASES.map(p=>`<button type="button" class="chip" data-v="${p[0]}" aria-pressed="${st.phases.includes(p[0])}">${p[1]}<small>${p[2]}</small></button>`).join("")}</div></div>
-    <div class="card"><label class="q" for="bg">Which best describes your background?</label><select id="bg"><option value="">Select…</option>${BG.map(o=>`<option ${st.profile.bg===o?"selected":""}>${o}</option>`).join("")}</select></div>
-    <div class="card"><label class="q" for="yrs">Years of professional or research experience</label><select id="yrs"><option value="">Select…</option>${YRS.map(o=>`<option ${st.profile.yrs===o?"selected":""}>${o}</option>`).join("")}</select></div>
+    <div class="card"><label class="q" for="yrs">Years of professional experience</label><select id="yrs"><option value="">Select…</option>${YRS.map(o=>`<option ${st.profile.yrs===o?"selected":""}>${o}</option>`).join("")}</select></div>
     <div class="card"><span class="q">In which sector(s) do you have experience? <span class="small">Select all that apply</span></span>${chips("sect",SECT,st.profile.sect)}
     ${st.profile.sect.includes("Other")?`<label class="q" for="sectOther" style="margin-top:12px">Other sector: please specify</label><input type="text" id="sectOther" class="txt" maxlength="120" placeholder="e.g. Medical devices">`:""}</div>
     <p class="err" id="e"></p><div class="nav"><button class="btn" data-go="0">Back</button><button class="btn go" id="n1">Continue to the map</button></div>`;
@@ -248,12 +254,12 @@ function place(key,k){
   st.cells[key]=c;
 }
 function unplace(key,k){const c=st.cells[key];if(!c)return;c.t=c.t.filter(x=>x!==k);c.b=c.b.filter(x=>x!==k);delete st.prac[key+"|"+k]}
-const noteHtml = (n,mini,key) => `<span class="pi ${n.z==="b"?"pb":""} ${mini?"mini":""}" style="--c:${n.c}" ${mini?`data-placed="${key}" data-k="${esc(n.k)}"`:`data-note="${esc(n.k)}" tabindex="0" role="button" aria-pressed="${armed===n.k}" title="${esc(n.full+": "+n.d)}"`}><b>${esc(n.k)}</b>${mini?"":`<span>${esc(n.name)}</span>`}${mini?`<button type="button" class="x" aria-label="Remove ${esc(n.name)}">×</button>`:""}</span>`;
+const noteHtml = (n,mini,key) => `<span class="pi ${n.z==="b"?"pb":""} ${mini?"mini":""}" style="--c:${n.c}" ${mini?`data-placed="${key}" data-k="${esc(n.k)}"`:`data-note="${esc(n.k)}" tabindex="0" role="button" aria-pressed="${armed===n.k}" aria-describedby="hov"`}><b>${esc(n.k)}</b>${mini?"":`<span>${esc(n.name)}</span>`}${mini?`<button type="button" class="x" aria-label="Remove ${esc(n.name)}">×</button>`:""}</span>`;
 function mapView(){
   const np=notesPlaced();
   V.innerHTML = `<h2>Part 1 · Place the post-its on the map</h2>
     <p>Drag each post-it onto every cell where it applies in your experience: <b>coloured notes</b> are tools and methods that support that knowledge process, <b>outlined notes</b> are barriers that hinder it.</p>
-    <p class="small">Use only the notes that apply: leave a cell empty if nothing fits or you have no view. Greyed rows are phases outside your experience. Hover a note for its definition.</p>
+    <p class="small">Use only the notes that apply: leave a cell empty if nothing fits or you have no view. Greyed rows are phases outside your experience. Hover a note to see its definition and an example.</p>
     <div class="pad" id="pad">
       <div class="padrow"><span class="pl">Tools &amp; methods</span>${NOTES.filter(n=>n.z==="t").map(n=>noteHtml(n)).join("")}</div>
       <div class="padrow"><span class="pl">Barriers</span>${NOTES.filter(n=>n.z==="b").map(n=>noteHtml(n)).join("")}</div>
@@ -274,6 +280,29 @@ function mapView(){
     <p class="err" id="e"></p><div class="nav"><button class="btn" data-go="1">Back</button><button class="btn go" id="n2">Continue to Part 2</button></div>`;
 }
 let drag=null;
+const P=(x,y,w,h,f,s)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="4" fill="${f}" stroke="${s}" stroke-width="0.8"/>`;
+const T=(x,y,t,c,a)=>`<text x="${x}" y="${y}" font-size="12" font-family="Inter,sans-serif" fill="${c}" text-anchor="${a||"middle"}" dominant-baseline="central">${t}</text>`;
+const AR=(x1,y1,x2,y2,c)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="1.2"/><path d="M${x2} ${y2} l${x2>x1?-6:-3.5} ${y2>y1?-6:-3.5} M${x2} ${y2} l${x2>x1?-6:3.5} ${y2>y1?-6:3.5}" stroke="${c}" stroke-width="1.2" fill="none"/>`;
+const PIC={
+ONT:P(12,16,64,28,"#EEEDFE","#534AB7")+T(44,30,"Bottle","#3C3489")+P(144,16,64,28,"#EEEDFE","#534AB7")+T(176,30,"PET","#3C3489")+P(132,78,88,28,"#EEEDFE","#534AB7")+T(176,92,"Recyclable","#3C3489")+`<line x1="78" y1="30" x2="140" y2="30" stroke="#7F77DD" stroke-width="1.2"/><path d="M140 30l-6-4M140 30l-6 4" stroke="#7F77DD" stroke-width="1.2" fill="none"/><line x1="176" y1="46" x2="176" y2="74" stroke="#7F77DD" stroke-width="1.2"/><path d="M176 74l-4-6M176 74l4-6" stroke="#7F77DD" stroke-width="1.2" fill="none"/>`+T(110,52,"made of","#5d666b")+T(166,62,"is","#5d666b","end"),
+KB:P(40,12,140,96,"#E6F1FB","#185FA5")+P(52,22,116,22,"#fff","#185FA5")+T(110,33,"Project case A","#0C447C")+P(52,49,116,22,"#fff","#185FA5")+T(110,60,"Project case B","#0C447C")+P(52,76,116,22,"#fff","#185FA5")+T(110,87,"Lessons learned","#0C447C"),
+COMP:P(8,44,54,32,"#E1F5EE","#0F6E56")+T(35,60,"Data","#085041")+P(80,44,62,32,"#E1F5EE","#0F6E56")+T(111,60,"Algorithm","#085041")+P(160,44,54,32,"#E1F5EE","#0F6E56")+T(187,60,"Advice","#085041")+`<line x1="63" y1="60" x2="77" y2="60" stroke="#1D9E75" stroke-width="1.2"/><path d="M77 60l-5-4M77 60l-5 4" stroke="#1D9E75" stroke-width="1.2" fill="none"/><line x1="143" y1="60" x2="157" y2="60" stroke="#1D9E75" stroke-width="1.2"/><path d="M157 60l-5-4M157 60l-5 4" stroke="#1D9E75" stroke-width="1.2" fill="none"/>`,
+TRAIN:P(70,10,110,58,"#FAEEDA","#854F0B")+`<line x1="84" y1="58" x2="166" y2="58" stroke="#BA7517" stroke-width="0.8"/><rect x="88" y="40" width="12" height="18" fill="#BA7517"/><rect x="106" y="24" width="12" height="34" fill="#BA7517"/><rect x="124" y="44" width="12" height="14" fill="#BA7517"/><rect x="142" y="32" width="12" height="26" fill="#BA7517"/><circle cx="36" cy="30" r="10" fill="#FAC775" stroke="#854F0B" stroke-width="0.8"/><rect x="24" y="44" width="24" height="26" rx="6" fill="#FAC775" stroke="#854F0B" stroke-width="0.8"/>`+[56,92,128,164].map(x=>`<circle cx="${x}" cy="96" r="9" fill="#D3D1C7" stroke="#5F5E5A" stroke-width="0.8"/>`).join(""),
+WORK:`<rect x="55" y="38" width="110" height="44" rx="6" fill="#F1EFE8" stroke="#5F5E5A" stroke-width="0.8"/><rect x="68" y="48" width="22" height="18" rx="2" fill="#F4C0D1"/><rect x="99" y="54" width="22" height="18" rx="2" fill="#ED93B1"/><rect x="130" y="48" width="22" height="18" rx="2" fill="#F4C0D1"/>`+[[80,20],[140,20],[80,100],[140,100],[36,60],[184,60]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="10" fill="#FBEAF0" stroke="#993556" stroke-width="0.8"/>`).join(""),
+ECO:`<rect x="30" y="10" width="160" height="100" rx="6" fill="#EAF3DE" stroke="#3B6D11" stroke-width="0.8"/>`+[31,60,89].map(y=>`<rect x="44" y="${y-7}" width="14" height="14" rx="2" fill="#fff" stroke="#3B6D11" stroke-width="0.8"/><path d="M47 ${y}l3 3 6-6" fill="none" stroke="#3B6D11" stroke-width="1.5"/>`).join("")+T(68,31,"Use one material","#27500A","start")+T(68,60,"Avoid glue","#27500A","start")+T(68,89,"Easy to take apart","#27500A","start")
+};
+const hov=document.createElement("div");hov.id="hov";hov.setAttribute("role","tooltip");document.body.appendChild(hov);
+function showHov(el){const n=noteOf(el.dataset.note);if(!n)return;
+  hov.innerHTML=(PIC[n.k]?`<svg viewBox="0 0 220 120" aria-hidden="true">${PIC[n.k]}</svg>`:"")+`<b><span class="tag ${n.z==="b"?"b":""}" style="--c:${n.c};${n.z==="t"?`background:${n.c};color:#121212`:""}">${esc(n.k)}</span> ${esc(n.name)}</b><p>${esc(n.d)}</p>`;
+  hov.style.display="block";const r=el.getBoundingClientRect(),w=hov.offsetWidth,hh=hov.offsetHeight;
+  let x=Math.min(Math.max(8,r.left),innerWidth-w-8),y=r.bottom+8;if(y+hh>innerHeight-8)y=Math.max(8,r.top-hh-8);
+  hov.style.left=x+"px";hov.style.top=y+"px"}
+const hideHov=()=>{hov.style.display="none"};
+document.addEventListener("pointerover",e=>{if(drag&&drag.moved)return;const el=e.target.closest&&e.target.closest("[data-note]");if(el&&e.pointerType!=="touch")showHov(el)});
+document.addEventListener("pointerout",e=>{const el=e.target.closest&&e.target.closest("[data-note]");if(el&&!el.contains(e.relatedTarget))hideHov()});
+document.addEventListener("focusin",e=>{const el=e.target.closest&&e.target.closest("[data-note]");if(el)showHov(el);else hideHov()});
+document.addEventListener("pointerdown",hideHov,true);
+addEventListener("scroll",hideHov,{passive:true});
 function cellAt(x,y){const el=document.elementFromPoint(x,y);return el&&el.closest(".cell[data-cell]")}
 document.addEventListener("pointerdown",e=>{
   if(st.step!==2||e.button>0||e.target.closest(".x"))return;
@@ -367,7 +396,7 @@ V.addEventListener("click",e=>{
   }
   const mi=e.target.closest("[data-cat]"); if(mi){st.cat=st.cat===mi.dataset.cat?"":mi.dataset.cat;render();document.querySelector(`[data-cat="${CSS.escape(mi.dataset.cat)}"]`)?.focus();return}
   const err=m=>{const el=document.getElementById("e");if(el)el.textContent=m};
-  if(e.target.id==="n1"){if(!st.phases.length)return err("Please select at least one life-cycle phase.");if(!st.profile.bg||!st.profile.yrs)return err("Please answer the background and experience questions.");go(2)}
+  if(e.target.id==="n1"){if(!st.phases.length)return err("Please select at least one life-cycle phase.");if(!st.profile.yrs)return err("Please answer the question on years of experience.");go(2)}
   if(e.target.id==="n2")go(3);
   if(e.target.id==="n4"){if(Object.keys(st.lca).length<3)return err("Please answer each row of the last question.");if(st.phases.includes("D")&&(!st.src.length||!st.chan.length))return err("Please answer the questions on knowledge sources and channels.");go(5)}
 });
