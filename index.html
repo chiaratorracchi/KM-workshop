@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="it">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>KM Framework Survey</title>
+<title>Workshop KM – Sviluppo sostenibile del prodotto</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600&family=Inter:wght@400;500;600&family=Kalam&display=swap" rel="stylesheet">
 <style>
@@ -13,7 +13,7 @@
    COLOUR white ground, ink #121212, slate #2e6f8e for structure, the thesis category pastels, red #e3120b only for the next action
    TYPE Source Serif 4 display + Inter text
    LAYOUT steps in one column up to 1240px; the map is full width, five columns on a laptop, one column of cells on a phone */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#10191e);--ink:light-dark(#121212,#e9eef0);--mute:light-dark(#5d666b,#9aa7ad);--line:light-dark(#d7dde0,#2a3a42);--panel:light-dark(#e3ecf0,#17252c);--slate:light-dark(#2e6f8e,#7fb6cf);--red:#e3120b;--card:light-dark(#ffffff,#132027)}
+:root{color-scheme:light;--bg:light-dark(#ffffff,#10191e);--ink:light-dark(#121212,#e9eef0);--mute:light-dark(#5d666b,#9aa7ad);--line:light-dark(#d7dde0,#2a3a42);--panel:light-dark(#e3ecf0,#17252c);--slate:light-dark(#2e6f8e,#7fb6cf);--red:#e3120b;--card:light-dark(#ffffff,#132027)}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -134,10 +134,12 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px;background:var(--
 .exs li{margin-bottom:8px}
 .exp{display:block;font-size:12px;color:var(--slate)}
 
-#hov{position:fixed;z-index:20;display:none;width:250px;background:#fff;color:#121212;border:1px solid #c9d3db;border-radius:10px;padding:10px 12px;box-shadow:0 8px 22px rgba(0,0,0,.18);pointer-events:none;font-size:13px;line-height:1.45}
+#hov{position:fixed;z-index:20;display:none;width:280px;background:#fff;color:#121212;border:1px solid #c9d3db;border-radius:10px;padding:10px 12px;box-shadow:0 8px 22px rgba(0,0,0,.18);pointer-events:none;font-size:13px;line-height:1.45}
 #hov svg{display:block;width:100%;height:auto;background:#f4f6f7;border-radius:6px;margin-bottom:8px}
 #hov b{display:block;font-size:13px;margin-bottom:3px}
 #hov p{margin:0;color:#3d4448}
+#hov .hx{font-weight:600;color:#2e6f8e}
+#hov i{display:inline-block;margin-top:4px;color:#121212}
 #hov .tag{font-size:11px;margin-right:4px}
 .map2{grid-template-columns:112px repeat(5,minmax(0,1fr));gap:5px}
 .map2 .hd{font-size:12px;padding:6px 4px}
@@ -164,7 +166,7 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px;background:var(--
 </style>
 </head>
 <body>
-<header class="top band" style="padding-block:14px"><div class="wrap"><b>Knowledge Management in Sustainable Product Development</b><span>Master's thesis · University of Florence · about 20 minutes · anonymous</span></div></header>
+<header class="top band" style="padding-block:14px"><div class="wrap"><b>Knowledge Management nello sviluppo sostenibile del prodotto</b><span>Tesi magistrale · Università di Firenze · circa 20 minuti · anonimo</span></div></header>
 <main class="band"><div class="wrap">
 <ol class="steps" id="steps"></ol>
 <div id="view"></div>
@@ -174,31 +176,31 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px;background:var(--
 /* Collection settings: fill in a Google Form URL and field to receive answers when hosted outside claude.ai */
 const SUBMIT = {formUrl: "https://docs.google.com/forms/d/e/1FAIpQLSen-wakrsRM_P3w5jbmf3VJrt5KA_9bh_Jdom5esgogWr1V_Q/formResponse", entry: "entry.984384688"};
 
-const TOOLS = [["ONT","Ontologies & Knowledge Graphs","#CECBF6","Structured representations of concepts and their relationships that make knowledge searchable by computers."],["KB","Knowledge Bases & Repositories","#B5D4F4","Databases or shared archives where knowledge, cases and project documents are stored and retrieved."],["COMP","Computational & Recommendation Methods","#9FE1CB","Algorithms that analyse data or suggest relevant knowledge (e.g. case-based reasoning)."],["TRAIN","Training & Educational Methods","#FAC775","Structured learning activities that build skills and knowledge."],["WORK","Workshops & Collaborative Methods","#F4C0D1","Interactive team routines for creating and exchanging knowledge."],["ECO","Eco-design Frameworks & Guidelines","#C0DD97","Procedures, checklists and heuristics that guide environmental design decisions."]];
-const BARR = [["K&C","Knowledge & Competency","#A32D2D","Missing or scattered knowledge and skills. E.g. lack of sustainability expertise, difficulty understanding eco-design principles, know-how fragmented across teams."],["ORG","Organisational & Social","#D85A30","How people, teams and the organisation work together. E.g. functional silos, resistance to change, limited leadership support, poor cross-departmental collaboration."],["DATA","Data, Information & Technology","#6b6a65","Problems with data and the systems that hold it. E.g. poor data quality, fragmented databases, different data formats, software that does not talk to each other."],["METH","Methodological & Implementation","#993556","Difficulty putting methods into practice. E.g. integrating LCA and eco-design tools into the workflow, translating environmental results into design decisions."],["RES","Resource & External Context","#854F0B","Limits from resources or from outside the company. E.g. limited budget, time or staff, regulatory uncertainty, low customer demand for sustainable products."]];
-const PROC = [["Generation & Acquisition","knowledge is generated internally or acquired from external sources"],["Exchange","knowledge is shared and transferred among people, departments and organisations"],["Integration & Codification","knowledge from different sources is combined and formalised into a structured form"],["Storage & Retrieval","knowledge is stored and organised, then retrieved when needed"],["Application & Reuse","knowledge is applied to product development and reused in other projects"]];
-const PHASES = [["D","Design","Early/conceptual and detailed design"],["M","Manufacturing","Production of the product and related processes"],["R","Redesign & Remanufacturing","Redesign of existing products; restoring used products to like-new condition"]];
+const TOOLS = [["ONT", "Ontologie e knowledge graph", "#CECBF6", "Uno schema digitale che collega concetti come materiali, processi, componenti e impatti. Es. si chiede «con questo materiale e questo processo, che impatto ho?» e si trova subito la risposta."], ["KB", "Knowledge base e archivi", "#B5D4F4", "Database e archivi in cui finiscono le informazioni dei progetti, per ritrovarle e riusarle. Es. il PLM, le cartelle condivise, gli archivi di lessons learned, un database di casi LCA."], ["COMP", "Metodi computazionali e di raccomandazione", "#9FE1CB", "Algoritmi o modelli software che elaborano dati e calcolano o propongono una soluzione. Es. il sistema trova nell'archivio il progetto passato più simile e suggerisce la soluzione adottata allora."], ["TRAIN", "Formazione", "#FAC775", "Corsi, sessioni di formazione e seminari, anche con casi pratici: c'è chi insegna e chi impara. Es. formare i progettisti a leggere i risultati di un'LCA."], ["WORK", "Workshop e metodi collaborativi", "#F4C0D1", "Momenti in cui le persone si confrontano per risolvere problemi insieme: riunioni, lavoro in team, workshop. Non c'è chi insegna: la conoscenza nasce dal confronto. Es. riunione tra R&D e produzione sui nuovi materiali."], ["ECO", "Framework e linee guida di eco-design", "#C0DD97", "Regole che il progettista applica per fare scelte più sostenibili: linee guida, checklist, euristiche. Es. una checklist interna: \"un solo materiale dove possibile\", \"viti invece della colla per facilitare lo smontaggio\", \"riduci il peso se le prove lo permettono\"."]];
+const BARR = [["K&C", "Conoscenze e competenze", "#A32D2D", "Le competenze mancano, oppure sono concentrate in poche persone. Es. i progettisti non sanno leggere un'LCA e dipendono sempre dall'esperto. «Da noi lo sa fare solo una persona.»"], ["ORG", "Organizzative e sociali", "#D85A30", "Le competenze ci sono, ma non circolano tra reparti e persone. Es. l'ufficio tecnico progetta senza sentire la produzione, che scopre i problemi solo dopo. «Ognuno lavora nel proprio reparto.»"], ["DATA", "Dati e tecnologia", "#6b6a65", "Dati mancanti, poco affidabili o sparsi in sistemi che non comunicano. Es. la distinta base nel gestionale, i dati ambientali in Excel, i resi in un altro database. «Il dato esiste, ma non si sa dove trovarlo.»"], ["METH", "Metodologiche e di implementazione", "#993556", "Metodi e strumenti esistono, ma sono complessi da usare nel lavoro quotidiano. Es. l'LCA dice quale componente impatta di più, ma non come riprogettarlo. «In teoria sappiamo cosa fare, in pratica è complicato.»"], ["RES", "Risorse e contesto esterno", "#854F0B", "Mancano tempo, budget o persone, oppure il contesto esterno frena. Es. normative incerte, clienti non disposti a pagare di più per un prodotto sostenibile. «Non abbiamo il tempo né le risorse per farlo.»"]];
+const PROC = [["Generazione e acquisizione","la conoscenza viene generata internamente o acquisita da fonti esterne"],["Scambio","la conoscenza viene condivisa e trasferita tra persone, reparti e organizzazioni"],["Integrazione e codificazione","conoscenze di fonti diverse vengono collegate e formalizzate in una forma strutturata"],["Archiviazione e recupero","la conoscenza viene archiviata e organizzata, poi recuperata quando serve"],["Applicazione e riutilizzo","la conoscenza viene applicata allo sviluppo del prodotto e riutilizzata in altri progetti"]];
+const PHASES = [["D","Design","Progettazione ex novo: dall'idea al progetto completo"],["M","Manufacturing","Produzione: industrializzazione, linee produttive, controllo qualità"],["R","Redesign & Remanufacturing","Prodotti esistenti: riprogettazione e rigenerazione"]];
 /* Extended literature map: one entry per block (row = phase index, c = KM process index) */
 
-const EX = {"ONT": [["Generation & Acquisition", "We acquire external knowledge by turning specialist webpages into a knowledge graph that generates new design solutions (Li et al., 2020)"], ["Exchange", "We share knowledge across disciplines through one common vocabulary for mechanical, material and environmental experts (Zheng et al., 2021)"], ["Integration & Codification", "We integrate knowledge by linking materials, processes and eco-properties in one model (Y. Wang et al., 2024)"], ["Storage & Retrieval", "We store design knowledge as a graph and retrieve it through semantic queries (Li et al., 2020)"]], "KB": [["Generation & Acquisition", "We acquire end-of-life knowledge by recording each remanufactured product as a structured case (C. Ke et al., 2025)"], ["Exchange", "We share knowledge one-to-many by documenting redesign projects in a repository open to every department (Rossi et al., 2019)"], ["Storage & Retrieval", "We store past remanufacturing cases in a shared repository and retrieve them when a new design starts (C. Ke et al., 2025)"]], "COMP": [["Generation & Acquisition", "We generate knowledge by mining online customer reviews to derive green design requirements (Xuan & Zhang, 2025)"], ["Storage & Retrieval", "We retrieve the past cases most similar to a new design problem through software (C. Ke et al., 2025)"], ["Application & Reuse", "We apply eco-design knowledge automatically: software checks each new component against the eco-design rules and flags to the designer the choices that do not comply (Y. Wang et al., 2025)"]], "TRAIN": [["Generation & Acquisition", "We generate knowledge about an existing product's weak points by training employees to read its LCA, finding which components cause the most impact and what to change in the next version (Marconi & Favi, 2020)"], ["Exchange", "We transfer knowledge by having environmental experts train employees from other departments (Marconi & Favi, 2020)"], ["Application & Reuse", "We apply knowledge while learning, by redesigning a real product during training (Marconi & Favi, 2020)"]], "WORK": [["Generation & Acquisition", "We create redesign ideas in communities of practice with production, after-sales and purchasing staff (Cherifi et al., 2019)"], ["Exchange", "We exchange knowledge across departments in consultant-facilitated workshops on sustainability methods (Schulte et al., 2026)"]], "ECO": [["Generation & Acquisition", "We generate eco-design principles from the LCA of our own products (Marconi & Favi, 2020)"], ["Exchange", "We transfer environmental knowledge to designers through short, clear guidelines they can use without the expert (Ross et al., 2022)"], ["Integration & Codification", "We turn eco-design guidelines written in words into precise IF–THEN rules (e.g. IF two different materials are glued together, THEN the part is hard to recycle), so they become formal and usable by software (Y. Wang et al., 2025)"], ["Storage & Retrieval", "We retrieve the useful information from existing LCA reports: five guiding questions tell non-expert designers what to look for, without needing an expert (Goridkov et al., 2025)"], ["Application & Reuse", "We apply eco-design principles to choose between design alternatives and reuse them without repeating the LCA (Marconi & Favi, 2020)"]]};
+const EX = {"ONT": [["Generazione e acquisizione", "Acquisiamo conoscenza dall'esterno costruendo un knowledge graph a partire da migliaia di pagine web specialistiche; collegato ai dati del nostro prodotto, il grafo propone nuove soluzioni di progetto a partire dalle esigenze degli utenti (Li et al., 2020)"], ["Scambio", "Condividiamo la conoscenza tra discipline diverse con un vocabolario comune per esperti meccanici, dei materiali e ambientali (Zheng et al., 2021)"], ["Integrazione e codificazione", "Integriamo la conoscenza collegando materiali, processi e proprietà ambientali in un unico modello (Y. Wang et al., 2024)"], ["Archiviazione e recupero", "Archiviamo in un grafo sia la conoscenza sul nostro prodotto (componenti, funzioni, commenti degli utenti) sia quella raccolta dal web. Per recuperarla usiamo interrogazioni semantiche: davanti a una nuova richiesta, il sistema cerca per significato e restituisce i concetti collegati, anche se non contengono le stesse parole (Li et al., 2020)"]], "KB": [["Generazione e acquisizione", "Acquisiamo conoscenza dal fine vita salvando ogni prodotto rigenerato in un archivio di casi: per ognuno registriamo guasti, componenti sostituiti e processo usato (Ke et al., 2025)"], ["Scambio", "Condividiamo la conoscenza documentando i progetti di redesign in un archivio aperto a tutti i reparti (Rossi et al., 2019)"], ["Archiviazione e recupero", "Archiviamo i casi di remanufacturing in un archivio condiviso e li recuperiamo quando inizia un nuovo progetto (C. Ke et al., 2025)"]], "COMP": [["Generazione e acquisizione", "Generiamo conoscenza analizzando le recensioni online dei clienti per ricavare requisiti di progetto green (Xuan & Zhang, 2025)"], ["Archiviazione e recupero", "Un software recupera i casi passati più simili a un nuovo problema di progettazione (C. Ke et al., 2025)"], ["Applicazione e riutilizzo", "Applichiamo automaticamente la conoscenza di eco-design: un software confronta ogni nuovo componente con le regole di eco-design e segnala al progettista le scelte che non le rispettano (Y. Wang et al., 2025)"]], "TRAIN": [["Generazione e acquisizione", "Generiamo conoscenza sui punti deboli di un prodotto esistente formando i dipendenti a leggerne l'LCA, per capire quali componenti impattano di più e cosa cambiare nella versione successiva (Marconi & Favi, 2020)"], ["Scambio", "Gli esperti ambientali dell'azienda tengono corsi di eco-design ai colleghi di altri reparti, come progettazione e produzione, così la conoscenza ambientale passa a chi deve usarla nel proprio lavoro (Marconi & Favi, 2020)"], ["Applicazione e riutilizzo", "Applichiamo la conoscenza mentre impariamo, riprogettando un prodotto reale durante la formazione (Marconi & Favi, 2020)"]], "WORK": [["Generazione e acquisizione", "Creiamo idee di redesign in comunità di pratica con personale di produzione, assistenza post-vendita e acquisti (Cherifi et al., 2019)"], ["Scambio", "Scambiamo conoscenza tra reparti in workshop sui metodi di sostenibilità, facilitati da consulenti (Schulte et al., 2026)"]], "ECO": [["Generazione e acquisizione", "Generiamo principi di eco-design a partire dall'LCA dei nostri prodotti (Marconi & Favi, 2020)"], ["Scambio", "Trasferiamo la conoscenza ambientale ai progettisti con linee guida brevi e chiare, che possono usare senza l'esperto (Ross et al., 2022)"], ["Integrazione e codificazione", "Trasformiamo le linee guida di eco-design scritte a parole in regole precise SE–ALLORA (es. SE due materiali diversi sono incollati, ALLORA il componente è difficile da riciclare), così da renderle formali e utilizzabili anche da un software (Y. Wang et al., 2025)"], ["Archiviazione e recupero", "La conoscenza ambientale è già archiviata nei report LCA, ma per chi non è esperto è difficile ritrovarci ciò che serve. Per recuperarla usiamo una guida di cinque domande che dice al progettista cosa cercare nel report, senza dover chiedere all'esperto (Goridkov et al., 2025)"], ["Applicazione e riutilizzo", "Applichiamo i principi di eco-design per scegliere tra alternative di progetto e li riutilizziamo senza ripetere l'LCA (Marconi & Favi, 2020)"]]};
 /* references in round brackets with a year are shown in italics */
 const fmtEx = t => esc(t).replace(/\(([^()]*\d{4}[^()]*)\)/g,"<i>($1)</i>");
 const LITC = {D:["ONT, COMP, TRAIN, WORK, ECO · K&C, DATA","ONT, KB, TRAIN, WORK, ECO · K&C, ORG, METH","ONT, ECO · DATA, METH","ONT, KB, COMP · DATA","COMP, TRAIN, ECO · K&C, DATA"],M:["COMP","KB","","KB","COMP"],R:["KB, TRAIN, WORK, ECO · DATA, RES","KB, TRAIN, ECO · K&C, DATA, METH","ONT, ECO · DATA","KB, ECO · DATA","TRAIN, ECO · K&C, METH"]};
-const SHORT = {ONT:"Ontologies & knowledge graphs",KB:"Knowledge bases",COMP:"Computational methods",TRAIN:"Training",WORK:"Workshops",ECO:"Eco-design guidelines","K&C":"Knowledge & competency",ORG:"Organisational & social",DATA:"Data & technology",METH:"Methodological",RES:"Resources & context"};
-const NOTES = TOOLS.map(t=>({k:t[0],z:"t",name:SHORT[t[0]],full:t[1],c:t[2],d:t[3]})).concat(BARR.map(x=>({k:x[0],z:"b",name:SHORT[x[0]],full:x[1]+" barriers",c:x[2],d:x[3]})));
+const SHORT = {ONT:"Ontologie e knowledge graph",KB:"Knowledge base",COMP:"Metodi computazionali",TRAIN:"Formazione",WORK:"Workshop",ECO:"Linee guida di eco-design","K&C":"Conoscenze e competenze",ORG:"Organizzative e sociali",DATA:"Dati e tecnologia",METH:"Metodologiche",RES:"Risorse e contesto"};
+const NOTES = TOOLS.map(t=>({k:t[0],z:"t",name:SHORT[t[0]],full:t[1],c:t[2],d:t[3]})).concat(BARR.map(x=>({k:x[0],z:"b",name:SHORT[x[0]],full:"Barriere: "+x[1].toLowerCase(),c:x[2],d:x[3]})));
 const noteOf = k => NOTES.find(n=>n.k===k);
 const REAL = NOTES;
 
 const BG = ["Industry professional","Academic researcher","Both"];
-const YRS = ["Less than 3 years","3–5 years","6–10 years","More than 10 years"];
-const SECT = ["Automotive & transport","Machinery & industrial equipment","Electrical & electronic products","Fashion & textiles","Other consumer goods (e.g. furniture, toys, cosmetics)","Packaging","Construction & building products","Agri-food","Energy","Cross-sector / general research","Other"];
+const YRS = ["Meno di 3 anni","3–5 anni","6–10 anni","Più di 10 anni"];
+const SECT = ["Automotive e trasporti","Macchinari e attrezzature industriali","Prodotti elettrici ed elettronici","Moda e tessile","Altri beni di consumo (es. arredamento, giocattoli, cosmetica)","Packaging","Edilizia e prodotti per le costruzioni","Agroalimentare","Energia","Altro"];
 const SRC = ["Within the design team","Other functions during design (e.g. purchasing, marketing)","Manufacturing / production","Product use (customers, after-sales, warranty)","End of life (repair, disassembly, recycling, remanufacturing)","Don't know"];
 const CHAN = ["Meetings or direct conversations with colleagues","Shared databases, repositories or PLM systems","Reports or documents","Automated tools (e.g. analysis of product data or customer reviews)","Don't know"];
 const LCA_R = ["Read and interpret LCA results","Assess the environmental impact of a new design solution","Translate environmental results into design decisions"];
 const LCA_C = ["Designers themselves","Internal LCA/sustainability expert","External consultant","Designers with expert support","Not done","Don't know"];
 /* Knowledge-flows questions (P2, P4): off until agreed with the supervisor; set to true to show them again */
 const SHOW_FLOWS = false;
-const STEPS = SHOW_FLOWS ? ["Welcome","Your experience","Part 1 · The map","Part 2 · Practices","Knowledge flows","Finish"] : ["Welcome","Your experience","Part 1 · The map","Part 2 · Practices","Finish"];
+const STEPS = SHOW_FLOWS ? ["Benvenuto","La sua esperienza","Parte 1 · La mappa","Parte 2 · Come li usate","Flussi di conoscenza","Fine"] : ["Benvenuto","La sua esperienza","Parte 1 · La mappa","Parte 2 · Come li usate","Fine"];
 const stepIdx = i => SHOW_FLOWS||i<4 ? i : i-1;
 
 let st = {step:0, profile:{bg:"",yrs:"",sect:[]}, phases:[], cells:{}, prac:{}, cat:"", src:[], chan:[], lca:{}, comment:"", showLit:false, sent:false};
@@ -221,19 +223,19 @@ function render(){
   if(typeof hideHov==="function")hideHov();
   steps(); save();
   const s = st.step;
-  if(s===0) V.innerHTML = `<h1>How is knowledge managed in sustainable product development?</h1>
-    <p class="lead">A review of 40 studies mapped which knowledge management tools and barriers appear across a product's life cycle. This short workshop compares that map with your experience.</p>
-    <div class="two"><div class="card"><b>Part 1 · The map</b><p class="small">Drag post-its for tools, methods and barriers onto the cells of the map, for the life-cycle phases you know.</p></div>
-    <div class="card"><b>Part 2 · Your practices</b><p class="small">On the same tool and method post-its, write in a few words the practice behind each one.</p></div></div>
-    <p>About 20 minutes, completed together during a video call. Answers are anonymous and used only for academic research.</p>
-    <div class="nav"><button class="btn go" data-go="1">Start</button></div>`;
-  if(s===1) V.innerHTML = `<h2>Your experience</h2>
-    <div class="card"><span class="q">In which life-cycle phases do you have professional experience or in-depth knowledge? <span class="small">Select all that apply. Only these rows of the map will be open for you.</span></span>
+  if(s===0) V.innerHTML = `<h1>Come viene gestita la conoscenza nello sviluppo sostenibile del prodotto?</h1>
+    <p class="lead">Un'analisi di 40 studi scientifici ha mappato gli strumenti di gestione della conoscenza e le barriere che emergono lungo il ciclo di vita del prodotto. Questo breve workshop confronta quella mappa con la sua esperienza.</p>
+    <div class="two"><div class="card"><b>Parte 1 · La mappa</b><p class="small">Si posizionano sulla mappa i post-it degli strumenti, dei metodi e delle barriere, per le fasi del ciclo di vita che conosce.</p></div>
+    <div class="card"><b>Parte 2 · Come li usate</b><p class="small">Sugli stessi post-it si descrive in poche parole come viene usato ogni strumento: da chi, come e per fare cosa.</p></div></div>
+    <p>Circa 20 minuti, da svolgere insieme in videochiamata. Le risposte sono anonime e usate solo per la ricerca accademica.</p>
+    <div class="nav"><button class="btn go" data-go="1">Inizia</button></div>`;
+  if(s===1) V.innerHTML = `<h2>La sua esperienza</h2>
+    <div class="card"><span class="q">In quale settore o settori ha esperienza? <span class="small">Tutti quelli pertinenti</span></span>${chips("sect",SECT,st.profile.sect)}
+    ${st.profile.sect.includes("Altro")?`<label class="q" for="sectOther" style="margin-top:12px">Altro settore: specificare</label><input type="text" id="sectOther" class="txt" maxlength="120" placeholder="es. Dispositivi medici">`:""}</div>
+    <div class="card"><label class="q" for="yrs">Anni di esperienza professionale</label><select id="yrs"><option value="">Selezionare…</option>${YRS.map(o=>`<option ${st.profile.yrs===o?"selected":""}>${o}</option>`).join("")}</select></div>
+    <div class="card"><span class="q">In quali fasi del ciclo di vita del prodotto ha esperienza professionale o una conoscenza approfondita? <span class="small">Tutte quelle pertinenti: nella mappa saranno attive solo queste righe.</span></span>
     <div class="chips" data-g="phases">${PHASES.map(p=>`<button type="button" class="chip" data-v="${p[0]}" aria-pressed="${st.phases.includes(p[0])}">${p[1]}<small>${p[2]}</small></button>`).join("")}</div></div>
-    <div class="card"><label class="q" for="yrs">Years of professional experience</label><select id="yrs"><option value="">Select…</option>${YRS.map(o=>`<option ${st.profile.yrs===o?"selected":""}>${o}</option>`).join("")}</select></div>
-    <div class="card"><span class="q">In which sector(s) do you have experience? <span class="small">Select all that apply</span></span>${chips("sect",SECT,st.profile.sect)}
-    ${st.profile.sect.includes("Other")?`<label class="q" for="sectOther" style="margin-top:12px">Other sector: please specify</label><input type="text" id="sectOther" class="txt" maxlength="120" placeholder="e.g. Medical devices">`:""}</div>
-    <p class="err" id="e"></p><div class="nav"><button class="btn" data-go="0">Back</button><button class="btn go" id="n1">Continue to the map</button></div>`;
+    <p class="err" id="e"></p><div class="nav"><button class="btn" data-go="0">Indietro</button><button class="btn go" id="n1">Vai alla mappa</button></div>`;
   if(s===1){const so=document.getElementById("sectOther");if(so)so.value=st.profile.sectOther||""}
   if(s===2) mapView();
   if(s===3) pracView();
@@ -254,46 +256,46 @@ function place(key,k){
   st.cells[key]=c;
 }
 function unplace(key,k){const c=st.cells[key];if(!c)return;c.t=c.t.filter(x=>x!==k);c.b=c.b.filter(x=>x!==k);delete st.prac[key+"|"+k]}
-const noteHtml = (n,mini,key) => `<span class="pi ${n.z==="b"?"pb":""} ${mini?"mini":""}" style="--c:${n.c}" ${mini?`data-placed="${key}" data-k="${esc(n.k)}"`:`data-note="${esc(n.k)}" tabindex="0" role="button" aria-pressed="${armed===n.k}" aria-describedby="hov"`}><b>${esc(n.k)}</b>${mini?"":`<span>${esc(n.name)}</span>`}${mini?`<button type="button" class="x" aria-label="Remove ${esc(n.name)}">×</button>`:""}</span>`;
+const noteHtml = (n,mini,key) => `<span class="pi ${n.z==="b"?"pb":""} ${mini?"mini":""}" style="--c:${n.c}" ${mini?`data-placed="${key}" data-k="${esc(n.k)}"`:`data-note="${esc(n.k)}" tabindex="0" role="button" aria-pressed="${armed===n.k}" aria-describedby="hov"`}><b>${esc(n.k)}</b>${mini?"":`<span>${esc(n.name)}</span>`}${mini?`<button type="button" class="x" aria-label="Rimuovi ${esc(n.name)}">×</button>`:""}</span>`;
 function mapView(){
   const np=notesPlaced();
-  V.innerHTML = `<h2>Part 1 · Place the post-its on the map</h2>
-    <p>Drag each post-it onto every cell where it applies in your experience: <b>coloured notes</b> are tools and methods that support that knowledge process, <b>outlined notes</b> are barriers that hinder it.</p>
-    <p class="small">Use only the notes that apply: leave a cell empty if nothing fits or you have no view. Greyed rows are phases outside your experience. Hover a note to see its definition and an example.</p>
+  V.innerHTML = `<h2>Parte 1 · Posizioniamo i post-it sulla mappa</h2>
+    <p>Trasciniamo ogni post-it in tutte le celle in cui, nella sua esperienza, si applica: i <b>post-it colorati</b> sono strumenti e metodi che supportano quel processo di conoscenza, i <b>post-it bordati</b> sono barriere che lo ostacolano.</p>
+    <p class="small">Usiamo solo i post-it pertinenti: una cella può restare vuota. Le righe in grigio sono fasi fuori dalla sua esperienza. Passando il cursore su un post-it si vedono la definizione e un esempio.</p>
     <div class="pad" id="pad">
-      <div class="padrow"><span class="pl">Tools &amp; methods</span>${NOTES.filter(n=>n.z==="t").map(n=>noteHtml(n)).join("")}</div>
-      <div class="padrow"><span class="pl">Barriers</span>${NOTES.filter(n=>n.z==="b").map(n=>noteHtml(n)).join("")}</div>
-      <p class="small" id="armMsg">${armed?`Selected: <b>${esc(noteOf(armed).name)}</b>. Tap the cells where it applies, or tap the note again to stop.`:""}</p>
+      <div class="padrow"><span class="pl">Strumenti e metodi</span>${NOTES.filter(n=>n.z==="t").map(n=>noteHtml(n)).join("")}</div>
+      <div class="padrow"><span class="pl">Barriere</span>${NOTES.filter(n=>n.z==="b").map(n=>noteHtml(n)).join("")}</div>
+      <p class="small" id="armMsg">${armed?`Selezionato: <b>${esc(noteOf(armed).name)}</b>. Toccare le celle in cui si applica, oppure di nuovo il post-it per fermarsi.`:""}</p>
     </div>
-    <div class="bar"><div><b>${np}</b> ${np===1?"post-it":"post-its"} placed</div>
-    <label class="toggle"><input type="checkbox" id="lit" ${st.showLit?"checked":""}> Show what the literature reports</label></div>
+    <div class="bar"><div><b>${np}</b> post-it posizionati</div>
+    <label class="toggle"><input type="checkbox" id="lit" ${st.showLit?"checked":""}> Mostra cosa riporta la letteratura</label></div>
     <div class="mapwrap"><div class="map ${armed?"arming":""}">
       <div></div>${PROC.map((p,hi)=>`<div class="hd${hi>2?" tr":""}" tabindex="0" data-tip="${esc(p[1][0].toUpperCase()+p[1].slice(1))}">${p[0]}<span class="ii">i</span></div>`).join("")}
-      ${PHASES.map((p,pi)=>{const on=st.phases.includes(p[0]);return `<div class="ph ${on?"":"off"}">${p[1]}${on?"":`<small>Not your experience</small>`}</div>${PROC.map((pr,i)=>{const key=keyOf(p[0],i),c=st.cells[key]||{t:[],b:[]};
+      ${PHASES.map((p,pi)=>{const on=st.phases.includes(p[0]);return `<div class="ph ${on?"":"off"}">${p[1]}${on?"":`<small>Fuori dalla sua esperienza</small>`}</div>${PROC.map((pr,i)=>{const key=keyOf(p[0],i),c=st.cells[key]||{t:[],b:[]};
         if(!on) return `<div class="cell locked" aria-disabled="true"><span class="pn">${pr[0]}</span></div>`;
         const placed=c.t.concat(c.b).map(k=>noteHtml(noteOf(k),true,key)).join("");
         const L=LITC[p[0]][i];
         return `<div class="cell ${cellOk(c)?"done":""}" data-cell="${key}" tabindex="0" role="button" aria-label="${esc(p[1]+", "+pr[0])}"><span class="pn">${pr[0]}</span>
-        <div class="tg">${placed||`<span class="add">Drop post-its here</span>`}</div>
-        ${st.showLit?`<div class="lit">Literature: ${esc(L||"nothing reported")}</div>`:""}</div>`}).join("")}`}).join("")}
+        <div class="tg">${placed||`<span class="add">Trascinare qui i post-it</span>`}</div>
+        ${st.showLit?`<div class="lit">Letteratura: ${esc(L||"nulla di riportato")}</div>`:""}</div>`}).join("")}`}).join("")}
     </div></div>
-    <p class="err" id="e"></p><div class="nav"><button class="btn" data-go="1">Back</button><button class="btn go" id="n2">Continue to Part 2</button></div>`;
+    <p class="err" id="e"></p><div class="nav"><button class="btn" data-go="1">Indietro</button><button class="btn go" id="n2">Vai alla Parte 2</button></div>`;
 }
 let drag=null;
 const P=(x,y,w,h,f,s)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="4" fill="${f}" stroke="${s}" stroke-width="0.8"/>`;
 const T=(x,y,t,c,a)=>`<text x="${x}" y="${y}" font-size="12" font-family="Inter,sans-serif" fill="${c}" text-anchor="${a||"middle"}" dominant-baseline="central">${t}</text>`;
 const AR=(x1,y1,x2,y2,c)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="1.2"/><path d="M${x2} ${y2} l${x2>x1?-6:-3.5} ${y2>y1?-6:-3.5} M${x2} ${y2} l${x2>x1?-6:3.5} ${y2>y1?-6:3.5}" stroke="${c}" stroke-width="1.2" fill="none"/>`;
 const PIC={
-ONT:P(12,16,64,28,"#EEEDFE","#534AB7")+T(44,30,"Bottle","#3C3489")+P(144,16,64,28,"#EEEDFE","#534AB7")+T(176,30,"PET","#3C3489")+P(132,78,88,28,"#EEEDFE","#534AB7")+T(176,92,"Recyclable","#3C3489")+`<line x1="78" y1="30" x2="140" y2="30" stroke="#7F77DD" stroke-width="1.2"/><path d="M140 30l-6-4M140 30l-6 4" stroke="#7F77DD" stroke-width="1.2" fill="none"/><line x1="176" y1="46" x2="176" y2="74" stroke="#7F77DD" stroke-width="1.2"/><path d="M176 74l-4-6M176 74l4-6" stroke="#7F77DD" stroke-width="1.2" fill="none"/>`+T(110,52,"made of","#5d666b")+T(166,62,"is","#5d666b","end"),
-KB:P(40,12,140,96,"#E6F1FB","#185FA5")+P(52,22,116,22,"#fff","#185FA5")+T(110,33,"Project case A","#0C447C")+P(52,49,116,22,"#fff","#185FA5")+T(110,60,"Project case B","#0C447C")+P(52,76,116,22,"#fff","#185FA5")+T(110,87,"Lessons learned","#0C447C"),
-COMP:P(8,44,54,32,"#E1F5EE","#0F6E56")+T(35,60,"Data","#085041")+P(80,44,62,32,"#E1F5EE","#0F6E56")+T(111,60,"Algorithm","#085041")+P(160,44,54,32,"#E1F5EE","#0F6E56")+T(187,60,"Advice","#085041")+`<line x1="63" y1="60" x2="77" y2="60" stroke="#1D9E75" stroke-width="1.2"/><path d="M77 60l-5-4M77 60l-5 4" stroke="#1D9E75" stroke-width="1.2" fill="none"/><line x1="143" y1="60" x2="157" y2="60" stroke="#1D9E75" stroke-width="1.2"/><path d="M157 60l-5-4M157 60l-5 4" stroke="#1D9E75" stroke-width="1.2" fill="none"/>`,
+ONT:P(12,16,64,28,"#EEEDFE","#534AB7")+T(44,30,"Bottiglia","#3C3489")+P(144,16,64,28,"#EEEDFE","#534AB7")+T(176,30,"PET","#3C3489")+P(132,78,88,28,"#EEEDFE","#534AB7")+T(176,92,"Riciclabile","#3C3489")+`<line x1="78" y1="30" x2="140" y2="30" stroke="#7F77DD" stroke-width="1.2"/><path d="M140 30l-6-4M140 30l-6 4" stroke="#7F77DD" stroke-width="1.2" fill="none"/><line x1="176" y1="46" x2="176" y2="74" stroke="#7F77DD" stroke-width="1.2"/><path d="M176 74l-4-6M176 74l4-6" stroke="#7F77DD" stroke-width="1.2" fill="none"/>`+T(110,52,"fatta di","#5d666b")+T(166,62,"è","#5d666b","end"),
+KB:P(40,12,140,96,"#E6F1FB","#185FA5")+P(52,22,116,22,"#fff","#185FA5")+T(110,33,"Caso di progetto A","#0C447C")+P(52,49,116,22,"#fff","#185FA5")+T(110,60,"Caso di progetto B","#0C447C")+P(52,76,116,22,"#fff","#185FA5")+T(110,87,"Lezioni apprese","#0C447C"),
+COMP:P(8,44,54,32,"#E1F5EE","#0F6E56")+T(35,60,"Dati","#085041")+P(80,44,62,32,"#E1F5EE","#0F6E56")+T(111,60,"Algoritmo","#085041")+P(160,44,54,32,"#E1F5EE","#0F6E56")+T(187,60,"Proposta","#085041")+`<line x1="63" y1="60" x2="77" y2="60" stroke="#1D9E75" stroke-width="1.2"/><path d="M77 60l-5-4M77 60l-5 4" stroke="#1D9E75" stroke-width="1.2" fill="none"/><line x1="143" y1="60" x2="157" y2="60" stroke="#1D9E75" stroke-width="1.2"/><path d="M157 60l-5-4M157 60l-5 4" stroke="#1D9E75" stroke-width="1.2" fill="none"/>`,
 TRAIN:P(70,10,110,58,"#FAEEDA","#854F0B")+`<line x1="84" y1="58" x2="166" y2="58" stroke="#BA7517" stroke-width="0.8"/><rect x="88" y="40" width="12" height="18" fill="#BA7517"/><rect x="106" y="24" width="12" height="34" fill="#BA7517"/><rect x="124" y="44" width="12" height="14" fill="#BA7517"/><rect x="142" y="32" width="12" height="26" fill="#BA7517"/><circle cx="36" cy="30" r="10" fill="#FAC775" stroke="#854F0B" stroke-width="0.8"/><rect x="24" y="44" width="24" height="26" rx="6" fill="#FAC775" stroke="#854F0B" stroke-width="0.8"/>`+[56,92,128,164].map(x=>`<circle cx="${x}" cy="96" r="9" fill="#D3D1C7" stroke="#5F5E5A" stroke-width="0.8"/>`).join(""),
 WORK:`<rect x="55" y="38" width="110" height="44" rx="6" fill="#F1EFE8" stroke="#5F5E5A" stroke-width="0.8"/><rect x="68" y="48" width="22" height="18" rx="2" fill="#F4C0D1"/><rect x="99" y="54" width="22" height="18" rx="2" fill="#ED93B1"/><rect x="130" y="48" width="22" height="18" rx="2" fill="#F4C0D1"/>`+[[80,20],[140,20],[80,100],[140,100],[36,60],[184,60]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="10" fill="#FBEAF0" stroke="#993556" stroke-width="0.8"/>`).join(""),
-ECO:`<rect x="30" y="10" width="160" height="100" rx="6" fill="#EAF3DE" stroke="#3B6D11" stroke-width="0.8"/>`+[31,60,89].map(y=>`<rect x="44" y="${y-7}" width="14" height="14" rx="2" fill="#fff" stroke="#3B6D11" stroke-width="0.8"/><path d="M47 ${y}l3 3 6-6" fill="none" stroke="#3B6D11" stroke-width="1.5"/>`).join("")+T(68,31,"Use one material","#27500A","start")+T(68,60,"Avoid glue","#27500A","start")+T(68,89,"Easy to take apart","#27500A","start")
+ECO:`<rect x="30" y="10" width="160" height="100" rx="6" fill="#EAF3DE" stroke="#3B6D11" stroke-width="0.8"/>`+[31,60,89].map(y=>`<rect x="44" y="${y-7}" width="14" height="14" rx="2" fill="#fff" stroke="#3B6D11" stroke-width="0.8"/><path d="M47 ${y}l3 3 6-6" fill="none" stroke="#3B6D11" stroke-width="1.5"/>`).join("")+T(68,31,"Un solo materiale","#27500A","start")+T(68,60,"Niente colla","#27500A","start")+T(68,89,"Facile da smontare","#27500A","start")
 };
 const hov=document.createElement("div");hov.id="hov";hov.setAttribute("role","tooltip");document.body.appendChild(hov);
 function showHov(el){const n=noteOf(el.dataset.note);if(!n)return;
-  hov.innerHTML=(PIC[n.k]?`<svg viewBox="0 0 220 120" aria-hidden="true">${PIC[n.k]}</svg>`:"")+`<b><span class="tag ${n.z==="b"?"b":""}" style="--c:${n.c};${n.z==="t"?`background:${n.c};color:#121212`:""}">${esc(n.k)}</span> ${esc(n.name)}</b><p>${esc(n.d)}</p>`;
+  hov.innerHTML=(PIC[n.k]?`<svg viewBox="0 0 220 120" aria-hidden="true">${PIC[n.k]}</svg>`:"")+`<b><span class="tag ${n.z==="b"?"b":""}" style="--c:${n.c};${n.z==="t"?`background:${n.c};color:#121212`:""}">${esc(n.k)}</span> ${esc(n.name)}</b><p>${esc(n.d).replace(/ Es\. /," <br><span class=\"hx\">Es.</span> ").replace(/ «([^»]*)»/," <br><i>«$1»</i>")}</p>`;
   hov.style.display="block";const r=el.getBoundingClientRect(),w=hov.offsetWidth,hh=hov.offsetHeight;
   let x=Math.min(Math.max(8,r.left),innerWidth-w-8),y=r.bottom+8;if(y+hh>innerHeight-8)y=Math.max(8,r.top-hh-8);
   hov.style.left=x+"px";hov.style.top=y+"px"}
@@ -334,14 +336,14 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape"&&armed){armed=null;r
 /* ---------- Part 2: practices ---------- */
 function pracView(){
   const all=placedList().filter(p=>noteOf(p.k).z==="t"), cats=REAL.filter(n=>n.z==="t"&&all.some(p=>p.k===n.k));
-  if(!cats.length){V.innerHTML=`<h2>Part 2 · Your practices</h2><p>You did not place any tool or method post-it, so there are no practices to describe.</p><div class="nav"><button class="btn" data-go="2">Back to the map</button><button class="btn go" data-go="${SHOW_FLOWS?4:5}">Continue</button></div>`;return}
+  if(!cats.length){V.innerHTML=`<h2>Parte 2 · Come li usate</h2><p>Non ha posizionato post-it di strumenti o metodi, quindi non c'è nulla da descrivere.</p><div class="nav"><button class="btn" data-go="2">Torna alla mappa</button><button class="btn go" data-go="${SHOW_FLOWS?4:5}">Continua</button></div>`;return}
   if(st.cat&&!cats.some(n=>n.k===st.cat)) st.cat="";
   const fd=all.filter(p=>(st.prac[p.key+"|"+p.k]||"").trim()).length;
-  V.innerHTML = `<h2>Part 2 · Now let's talk about practices</h2>
-    <p>Here is your map with the post-its you placed. On each <b>tool or method</b> post-it, write the practice behind it: what is actually done, by whom, with what result. A few words are enough; leave a post-it blank if you prefer. Barriers are shown for reference only.</p>
-    <div class="bar"><div><b id="wcount">${fd} of ${all.length}</b> post-its written</div></div>
+  V.innerHTML = `<h2>Parte 2 · Come usate questi strumenti</h2>
+    <p>Ecco la sua mappa con i post-it che ha posizionato. Su ogni post-it di <b>strumenti o metodi</b> scriviamo come viene utilizzato quello strumento: <b>da chi</b>, <b>come</b> e <b>per fare cosa</b>. Bastano poche parole; un post-it può restare vuoto. Le barriere sono mostrate solo come riferimento.</p>
+    <div class="bar"><div><b id="wcount">${fd} su ${all.length}</b> post-it compilati</div></div>
     <div class="prac">
-      <nav class="menu" aria-label="A few examples of best practices from the literature"><p class="small" style="margin:0 0 4px">Need inspiration? A few examples of best practices from the literature:</p>
+      <nav class="menu" aria-label="Alcuni esempi di utilizzo dalla letteratura"><p class="small" style="margin:0 0 4px">Serve uno spunto? Alcuni esempi di utilizzo dalla letteratura:</p>
       ${cats.map(c=>{const on=c.k===st.cat;return `<button type="button" class="mi ${on?"on":""}" data-cat="${esc(c.k)}" aria-expanded="${on}"><span class="sw ${c.z==="b"?"swb":""}" style="--c:${c.c}"></span><span><b>${esc(c.k)}</b> ${esc(c.name)}</span><span class="cnt">${on?"−":"+"}</span></button>
         ${on?`<ul class="exs" style="--c:${c.c}">${(EX[c.k]||[]).map(x=>`<li><b class="exp">${esc(x[0])}</b>${fmtEx(x[1])}</li>`).join("")}</ul>`:""}`}).join("")}</nav>
       <div class="mapwrap"><div class="map map2 ${st.cat?"focus":""}">
@@ -350,29 +352,29 @@ function pracView(){
           if(!on) return `<div class="cell locked" aria-disabled="true"><span class="pn">${pr[0]}</span></div>`;
           const ks=c.t;
           return `<div class="cell wcell"><span class="pn">${pr[0]}</span>${ks.length?ks.map(k=>{const n=noteOf(k),id="t_"+key.replace("|","_")+"_"+k.replace("&","");
-            return `<div class="wnote ${n.z==="b"?"nb":""}" style="--c:${n.c}"><label for="${id}"><b>${esc(k)}</b> ${esc(n.name)}</label><textarea id="${id}" data-pk="${esc(key+"|"+k)}" maxlength="280" rows="3" placeholder="${n.z==="b"?"How does it show up?":"Which practice do you use here, and how does it work?"}" aria-label="${esc(n.full+" in "+p[1]+", "+pr[0])}"></textarea></div>`}).join(""):(c.b.length?"":`<span class="add">Empty</span>`)}${c.b.length?`<div class="tg">${c.b.map(k=>`<span class="tag b" style="--c:${noteOf(k).c}">${esc(k)}</span>`).join("")}</div>`:""}</div>`}).join("")}`}).join("")}
+            return `<div class="wnote ${n.z==="b"?"nb":""}" style="--c:${n.c}"><label for="${id}"><b>${esc(k)}</b> ${esc(n.name)}</label><textarea id="${id}" data-pk="${esc(key+"|"+k)}" maxlength="280" rows="3" placeholder="${n.z==="b"?"Come si manifesta?":"Chi lo usa, come e per fare cosa?"}" aria-label="${esc(n.full+" – "+p[1]+", "+pr[0])}"></textarea></div>`}).join(""):(c.b.length?"":`<span class="add">Vuota</span>`)}${c.b.length?`<div class="tg">${c.b.map(k=>`<span class="tag b" style="--c:${noteOf(k).c}">${esc(k)}</span>`).join("")}</div>`:""}</div>`}).join("")}`}).join("")}
       </div></div>
     </div>
-    <div class="nav"><button class="btn" data-go="2">Back to the map</button><button class="btn go" data-go="${SHOW_FLOWS?4:5}">Continue</button></div>`;
+    <div class="nav"><button class="btn" data-go="2">Torna alla mappa</button><button class="btn go" data-go="${SHOW_FLOWS?4:5}">Continua</button></div>`;
   V.querySelectorAll("textarea[data-pk]").forEach(t=>{t.value=st.prac[t.dataset.pk]||""});
 }
 
 /* ---------- Finish ---------- */
 function finish(){
-  V.innerHTML = `<h2>Anything to add?</h2>
-    <div class="card"><label class="q" for="cm">A comment on the map or on this workshop <span class="small">(optional)</span></label><textarea id="cm"></textarea></div>
-    <div class="nav"><button class="btn" data-go="${SHOW_FLOWS?4:3}">Back</button><button class="btn go" id="send">Submit answers</button></div><div id="out"></div>`;
+  V.innerHTML = `<h2>Qualcosa da aggiungere?</h2>
+    <div class="card"><label class="q" for="cm">Lasci un commento sulla mappa e sul workshop <span class="small">(facoltativo)</span></label><textarea id="cm"></textarea></div>
+    <div class="nav"><button class="btn" data-go="${SHOW_FLOWS?4:3}">Indietro</button><button class="btn go" id="send">Invia le risposte</button></div><div id="out"></div>`;
   const cm=document.getElementById("cm"); cm.value=st.comment;
   document.getElementById("send").onclick = async (ev) => {
-    const sb=ev.currentTarget; if(sb.disabled)return; sb.disabled=true; sb.textContent="Sending…";
+    const sb=ev.currentTarget; if(sb.disabled)return; sb.disabled=true; sb.textContent="Invio in corso…";
     const payload = {submitted:new Date().toISOString(),profile:st.profile,phases:st.phases,cells:Object.fromEntries(Object.entries(st.cells).filter(([k])=>st.phases.includes(k[0]))),practices:st.prac,...(SHOW_FLOWS?{source:st.src,channel:st.chan,lca:LCA_R.reduce((o,r,i)=>(o[r]=st.lca[i]||"",o),{})}:{}),comment:st.comment};
     const out=document.getElementById("out"); let ok=false;
     if(SUBMIT.formUrl&&SUBMIT.entry){try{const fd=new FormData();fd.append(SUBMIT.entry,JSON.stringify(payload));await fetch(SUBMIT.formUrl,{method:"POST",mode:"no-cors",body:fd});ok=true}catch(e){}}
-    if(ok){st.sent=true;try{localStorage.removeItem("kmsurvey2")}catch(e){}V.innerHTML=`<h2>Thank you</h2><p class="lead">Your answers have been recorded. If you know colleagues with experience in product design, manufacturing or remanufacturing who might be interested, I would be grateful if you could put me in touch with them.</p>`;return}
-    sb.disabled=false; sb.textContent="Submit answers";
-    out.innerHTML=`<div class="card" style="margin-top:18px"><b>Demo version: answers are not sent yet.</b><p class="small">This preview is not connected to a response sheet. Below is exactly what would be recorded.</p><pre></pre><button class="btn" id="cp">Copy answers</button> <span class="small" id="cpm"></span></div>`;
+    if(ok){st.sent=true;try{localStorage.removeItem("kmsurvey2")}catch(e){}V.innerHTML=`<h2>Grazie!</h2><p class="lead">Le sue risposte sono state registrate. Se conosce colleghi con esperienza in progettazione, produzione o remanufacturing che potrebbero essere interessati, le sarei grata se volesse mettermi in contatto con loro.</p>`;return}
+    sb.disabled=false; sb.textContent="Invia le risposte";
+    out.innerHTML=`<div class="card" style="margin-top:18px"><b>Versione dimostrativa: le risposte non sono state inviate.</b><p class="small">Questa anteprima non è collegata al modulo delle risposte. Qui sotto c'è esattamente ciò che verrebbe registrato.</p><pre></pre><button class="btn" id="cp">Copia le risposte</button> <span class="small" id="cpm"></span></div>`;
     out.querySelector("pre").textContent=JSON.stringify(payload,null,1);
-    document.getElementById("cp").onclick=async()=>{try{await navigator.clipboard.writeText(JSON.stringify(payload));document.getElementById("cpm").textContent="Copied"}catch(e){document.getElementById("cpm").textContent="Copy not available here"}};
+    document.getElementById("cp").onclick=async()=>{try{await navigator.clipboard.writeText(JSON.stringify(payload));document.getElementById("cpm").textContent="Copiato"}catch(e){document.getElementById("cpm").textContent="Copia non disponibile qui"}};
   };
 }
 
@@ -386,9 +388,9 @@ V.addEventListener("click",e=>{
     if(gr==="phases")st.phases=tog(st.phases,v);
     if(gr==="src")st.src=solo(v)?(st.src.includes(v)?[]:[v]):tog(st.src.filter(x=>!solo(x)),v);
     if(gr==="chan")st.chan=solo(v)?(st.chan.includes(v)?[]:[v]):tog(st.chan.filter(x=>!solo(x)),v);
-    if(gr==="sect"&&v==="Other"&&!st.profile.sect.includes("Other"))delete st.profile.sectOther;
+    if(gr==="sect"&&v==="Altro"&&!st.profile.sect.includes("Altro"))delete st.profile.sectOther;
     const keep=[...ch.parentElement.children].indexOf(ch); render();
-    if(gr==="sect"&&v==="Other"&&st.profile.sect.includes("Other")){document.getElementById("sectOther")?.focus();return}
+    if(gr==="sect"&&v==="Altro"&&st.profile.sect.includes("Altro")){document.getElementById("sectOther")?.focus();return}
     document.querySelector(`.chips[data-g="${gr}"]`)?.children[keep]?.focus(); return}
   if(st.step===2){
     const x=e.target.closest(".x"); if(x){const p=x.closest("[data-placed]");unplace(p.dataset.placed,p.dataset.k);render();return}
@@ -396,7 +398,7 @@ V.addEventListener("click",e=>{
   }
   const mi=e.target.closest("[data-cat]"); if(mi){st.cat=st.cat===mi.dataset.cat?"":mi.dataset.cat;render();document.querySelector(`[data-cat="${CSS.escape(mi.dataset.cat)}"]`)?.focus();return}
   const err=m=>{const el=document.getElementById("e");if(el)el.textContent=m};
-  if(e.target.id==="n1"){if(!st.phases.length)return err("Please select at least one life-cycle phase.");if(!st.profile.yrs)return err("Please answer the question on years of experience.");go(2)}
+  if(e.target.id==="n1"){if(!st.phases.length)return err("Selezionare almeno una fase del ciclo di vita.");if(!st.profile.yrs)return err("Indicare gli anni di esperienza professionale.");go(2)}
   if(e.target.id==="n2")go(3);
   if(e.target.id==="n4"){if(Object.keys(st.lca).length<3)return err("Please answer each row of the last question.");if(st.phases.includes("D")&&(!st.src.length||!st.chan.length))return err("Please answer the questions on knowledge sources and channels.");go(5)}
 });
@@ -406,7 +408,7 @@ V.addEventListener("keydown",e=>{
   const c=e.target.closest(".cell[data-cell]"); if(c&&armed){e.preventDefault();place(c.dataset.cell,armed);render();document.querySelector(`[data-cell="${c.dataset.cell}"]`)?.focus()}
 });
 V.addEventListener("input",e=>{
-  if(e.target.dataset.pk){st.prac[e.target.dataset.pk]=e.target.value;save();const all=placedList().filter(p=>noteOf(p.k).z==="t"),w=document.getElementById("wcount");if(w)w.textContent=all.filter(p=>(st.prac[p.key+"|"+p.k]||"").trim()).length+" of "+all.length;return}
+  if(e.target.dataset.pk){st.prac[e.target.dataset.pk]=e.target.value;save();const all=placedList().filter(p=>noteOf(p.k).z==="t"),w=document.getElementById("wcount");if(w)w.textContent=all.filter(p=>(st.prac[p.key+"|"+p.k]||"").trim()).length+" su "+all.length;return}
   if(e.target.id==="cm"){st.comment=e.target.value;save()}
   if(e.target.id==="sectOther"){st.profile.sectOther=e.target.value;save()}
 });
