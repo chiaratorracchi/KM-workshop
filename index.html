@@ -200,7 +200,7 @@ const LCA_R = ["Read and interpret LCA results","Assess the environmental impact
 const LCA_C = ["Designers themselves","Internal LCA/sustainability expert","External consultant","Designers with expert support","Not done","Don't know"];
 /* Knowledge-flows questions (P2, P4): off until agreed with the supervisor; set to true to show them again */
 const SHOW_FLOWS = false;
-const STEPS = SHOW_FLOWS ? ["Benvenuto","La sua esperienza","Parte 1 · La mappa","Parte 2 · Come li usate","Flussi di conoscenza","Fine"] : ["Benvenuto","La sua esperienza","Parte 1 · La mappa","Parte 2 · Come li usate","Fine"];
+const STEPS = SHOW_FLOWS ? ["Benvenuto","La sua esperienza","Parte 1 · La mappa","Parte 2 · Le pratiche","Flussi di conoscenza","Fine"] : ["Benvenuto","La sua esperienza","Parte 1 · La mappa","Parte 2 · Le pratiche","Fine"];
 const stepIdx = i => SHOW_FLOWS||i<4 ? i : i-1;
 
 let st = {step:0, profile:{bg:"",yrs:"",sect:[]}, phases:[], cells:{}, prac:{}, cat:"", src:[], chan:[], lca:{}, comment:"", showLit:false, sent:false};
@@ -226,7 +226,7 @@ function render(){
   if(s===0) V.innerHTML = `<h1>Come viene gestita la conoscenza nello sviluppo sostenibile del prodotto?</h1>
     <p class="lead">Un'analisi di 40 studi scientifici ha mappato gli strumenti di gestione della conoscenza e le barriere che emergono lungo il ciclo di vita del prodotto. Questo breve workshop confronta quella mappa con la sua esperienza.</p>
     <div class="two"><div class="card"><b>Parte 1 · La mappa</b><p class="small">Si posizionano sulla mappa i post-it degli strumenti, dei metodi e delle barriere, per le fasi del ciclo di vita che conosce.</p></div>
-    <div class="card"><b>Parte 2 · Come li usate</b><p class="small">Sugli stessi post-it si descrive in poche parole come viene usato ogni strumento: da chi, come e per fare cosa.</p></div></div>
+    <div class="card"><b>Parte 2 · Le pratiche</b><p class="small">Sugli stessi post-it si descrive in poche parole come viene usato ogni strumento: da chi, come e per fare cosa.</p></div></div>
     <p>Circa 20 minuti, da svolgere insieme in videochiamata. Le risposte sono anonime e usate solo per la ricerca accademica.</p>
     <div class="nav"><button class="btn go" data-go="1">Inizia</button></div>`;
   if(s===1) V.innerHTML = `<h2>La sua esperienza</h2>
@@ -261,7 +261,7 @@ function mapView(){
   const np=notesPlaced();
   V.innerHTML = `<h2>Parte 1 · Posizioniamo i post-it sulla mappa</h2>
     <p>Trasciniamo ogni post-it in tutte le celle in cui, nella sua esperienza, si applica: i <b>post-it colorati</b> sono strumenti e metodi che supportano quel processo di conoscenza, i <b>post-it bordati</b> sono barriere che lo ostacolano.</p>
-    <p class="small">Usiamo solo i post-it pertinenti: una cella può restare vuota. Le righe in grigio sono fasi fuori dalla sua esperienza. Passando il cursore su un post-it si vedono la definizione e un esempio.</p>
+    <p class="small">Usiamo solo i post-it pertinenti: una cella può restare vuota se nessuno corrisponde o se non ha elementi per valutarla. Le righe in grigio sono fasi fuori dalla sua esperienza. Passando il cursore su un post-it si vedono la definizione e un esempio.</p>
     <div class="pad" id="pad">
       <div class="padrow"><span class="pl">Strumenti e metodi</span>${NOTES.filter(n=>n.z==="t").map(n=>noteHtml(n)).join("")}</div>
       <div class="padrow"><span class="pl">Barriere</span>${NOTES.filter(n=>n.z==="b").map(n=>noteHtml(n)).join("")}</div>
@@ -336,11 +336,11 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape"&&armed){armed=null;r
 /* ---------- Part 2: practices ---------- */
 function pracView(){
   const all=placedList().filter(p=>noteOf(p.k).z==="t"), cats=REAL.filter(n=>n.z==="t"&&all.some(p=>p.k===n.k));
-  if(!cats.length){V.innerHTML=`<h2>Parte 2 · Come li usate</h2><p>Non ha posizionato post-it di strumenti o metodi, quindi non c'è nulla da descrivere.</p><div class="nav"><button class="btn" data-go="2">Torna alla mappa</button><button class="btn go" data-go="${SHOW_FLOWS?4:5}">Continua</button></div>`;return}
+  if(!cats.length){V.innerHTML=`<h2>Parte 2 · Le pratiche</h2><p>Non ha posizionato post-it di strumenti o metodi, quindi non c'è nulla da descrivere.</p><div class="nav"><button class="btn" data-go="2">Torna alla mappa</button><button class="btn go" data-go="${SHOW_FLOWS?4:5}">Continua</button></div>`;return}
   if(st.cat&&!cats.some(n=>n.k===st.cat)) st.cat="";
   const fd=all.filter(p=>(st.prac[p.key+"|"+p.k]||"").trim()).length;
-  V.innerHTML = `<h2>Parte 2 · Come usate questi strumenti</h2>
-    <p>Ecco la sua mappa con i post-it che ha posizionato. Su ogni post-it di <b>strumenti o metodi</b> scriviamo come viene utilizzato quello strumento: <b>da chi</b>, <b>come</b> e <b>per fare cosa</b>. Bastano poche parole; un post-it può restare vuoto. Le barriere sono mostrate solo come riferimento.</p>
+  V.innerHTML = `<h2>Parte 2 · Parliamo delle pratiche</h2>
+    <p>Ecco la sua mappa con i post-it che ha posizionato. Su ogni post-it di <b>strumenti o metodi</b> scriviamo la pratica che c'è dietro: <b>cosa si fa concretamente</b>, <b>chi lo fa</b> e <b>con quale risultato</b>. Bastano poche parole; un post-it può anche restare vuoto.</p>
     <div class="bar"><div><b id="wcount">${fd} su ${all.length}</b> post-it compilati</div></div>
     <div class="prac">
       <nav class="menu" aria-label="Alcuni esempi di utilizzo dalla letteratura"><p class="small" style="margin:0 0 4px">Serve uno spunto? Alcuni esempi di utilizzo dalla letteratura:</p>
@@ -352,7 +352,7 @@ function pracView(){
           if(!on) return `<div class="cell locked" aria-disabled="true"><span class="pn">${pr[0]}</span></div>`;
           const ks=c.t;
           return `<div class="cell wcell"><span class="pn">${pr[0]}</span>${ks.length?ks.map(k=>{const n=noteOf(k),id="t_"+key.replace("|","_")+"_"+k.replace("&","");
-            return `<div class="wnote ${n.z==="b"?"nb":""}" style="--c:${n.c}"><label for="${id}"><b>${esc(k)}</b> ${esc(n.name)}</label><textarea id="${id}" data-pk="${esc(key+"|"+k)}" maxlength="280" rows="3" placeholder="${n.z==="b"?"Come si manifesta?":"Chi lo usa, come e per fare cosa?"}" aria-label="${esc(n.full+" – "+p[1]+", "+pr[0])}"></textarea></div>`}).join(""):(c.b.length?"":`<span class="add">Vuota</span>`)}${c.b.length?`<div class="tg">${c.b.map(k=>`<span class="tag b" style="--c:${noteOf(k).c}">${esc(k)}</span>`).join("")}</div>`:""}</div>`}).join("")}`}).join("")}
+            return `<div class="wnote ${n.z==="b"?"nb":""}" style="--c:${n.c}"><label for="${id}"><b>${esc(k)}</b> ${esc(n.name)}</label><textarea id="${id}" data-pk="${esc(key+"|"+k)}" maxlength="280" rows="3" placeholder="${n.z==="b"?"Come si manifesta?":"Cosa si fa, chi lo fa, con quale risultato?"}" aria-label="${esc(n.full+" – "+p[1]+", "+pr[0])}"></textarea></div>`}).join(""):(c.b.length?"":`<span class="add">Vuota</span>`)}${c.b.length?`<div class="tg">${c.b.map(k=>`<span class="tag b" style="--c:${noteOf(k).c}">${esc(k)}</span>`).join("")}</div>`:""}</div>`}).join("")}`}).join("")}
       </div></div>
     </div>
     <div class="nav"><button class="btn" data-go="2">Torna alla mappa</button><button class="btn go" data-go="${SHOW_FLOWS?4:5}">Continua</button></div>`;
