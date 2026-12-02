@@ -370,7 +370,7 @@ function finish(){
     const payload = {submitted:new Date().toISOString(),profile:st.profile,phases:st.phases,cells:Object.fromEntries(Object.entries(st.cells).filter(([k])=>st.phases.includes(k[0]))),practices:st.prac,...(SHOW_FLOWS?{source:st.src,channel:st.chan,lca:LCA_R.reduce((o,r,i)=>(o[r]=st.lca[i]||"",o),{})}:{}),comment:st.comment};
     const out=document.getElementById("out"); let ok=false;
     if(SUBMIT.formUrl&&SUBMIT.entry){try{const fd=new FormData();fd.append(SUBMIT.entry,JSON.stringify(payload));await fetch(SUBMIT.formUrl,{method:"POST",mode:"no-cors",body:fd});ok=true}catch(e){}}
-    if(ok){st.sent=true;try{localStorage.removeItem("kmsurvey2")}catch(e){}V.innerHTML=`<h2>Grazie!</h2><p class="lead">Le sue risposte sono state registrate. Se conosce colleghi con esperienza in progettazione, produzione o remanufacturing che potrebbero essere interessati, le sarei grata se volesse mettermi in contatto con loro.</p>`;return}
+    if(ok){st.sent=true;try{localStorage.removeItem("kmsurvey2")}catch(e){}V.innerHTML=`<h2>Grazie per il suo contributo!</h2><p class="lead">Le sue risposte sono state registrate correttamente. La sua esperienza è un contributo prezioso per questa ricerca.</p>`;return}
     sb.disabled=false; sb.textContent="Invia le risposte";
     out.innerHTML=`<div class="card" style="margin-top:18px"><b>Versione dimostrativa: le risposte non sono state inviate.</b><p class="small">Questa anteprima non è collegata al modulo delle risposte. Qui sotto c'è esattamente ciò che verrebbe registrato.</p><pre></pre><button class="btn" id="cp">Copia le risposte</button> <span class="small" id="cpm"></span></div>`;
     out.querySelector("pre").textContent=JSON.stringify(payload,null,1);
